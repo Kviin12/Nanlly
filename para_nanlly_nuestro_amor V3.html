@@ -1,1010 +1,943 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para mi hermosa esposa, Nanlly ❤️</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miluvibesugc — Portafolio Editorial UGC</title>
+  <meta name="description" content="Portafolio editorial de Miluvibesugc (@miluvibes.ugc), creadora de contenido UGC auténtico y estético para marcas de belleza, cuidado de la piel, cabello, hogar, compras y tips." />
 
-        :root {
-            --primary-color: #d81b60;
-            --secondary-color: #f8bbd0;
-            --text-color: #5d4037;
-            --bg-gradient: linear-gradient(135deg, #fce4ec, #f3e5f5, #e3f2fd);
-        }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text-color);
-            text-align: center;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+  <!-- Google Fonts: Cormorant Garamond (editorial serif), Plus Jakarta Sans (limpia), Great Vibes (caligrafía) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-        h1, h2, h3 {
-            font-family: 'Dancing Script', cursive;
-            color: var(--primary-color);
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            editorial: {
+              crema: '#FFF8F2',       // Fondo principal crema cálido
+              rosa: '#FDE8E8',        // Rosa palo pastel
+              arena: '#F3E5DC',       // Arena suave
+              lavanda: '#EDE7F6',     // Lavanda pastel
+              texto: '#2C221E',       // Marrón oscuro principal (alta legibilidad)
+              suave: '#63534C',       // Marrón medio para párrafos
+              borde: '#E6D6CC',       // Línea divisoria sutil
+              acento: '#C99696',      // Acento rosa topo
+              acentoOscuro: '#A67272' // Hover de acento
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive']
+          },
+          boxShadow: {
+            suave: '0 14px 36px -14px rgba(44, 34, 30, 0.12)',
+            telefono: '0 22px 44px -18px rgba(44, 34, 30, 0.25)',
+            flotante: '0 10px 26px -6px rgba(44, 34, 30, 0.18)'
+          }
         }
+      }
+    };
+  </script>
 
-        /* Contenedor de corazones */
-        #hearts-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
+  <style>
+    /* Base global */
+    body {
+      background-color: #FFF8F2;
+      color: #2C221E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
 
-        .heart {
-            position: absolute;
-            top: -10vh;
-            color: #ff4081;
-            animation: fall linear infinite;
-            opacity: 0.7;
-            text-shadow: 0 0 5px rgba(255,192,203,0.8);
-        }
+    /* Título vertical estilo revista editorial */
+    .titulo-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+    }
 
-        @keyframes fall {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-        }
+    /* Marco realista de smartphone para los 7 videos */
+    .marco-telefono {
+      aspect-ratio: 9 / 19;
+      border: 6px solid #2C221E;
+      border-radius: 1.9rem;
+      position: relative;
+      overflow: hidden;
+      background-color: #FFF8F2;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .marco-telefono:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 46px -16px rgba(44, 34, 30, 0.3);
+    }
+    .notch-telefono {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      height: 11px;
+      background-color: #2C221E;
+      border-radius: 999px;
+      z-index: 20;
+    }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            z-index: 10;
-        }
+    /* Animación suave del menú hamburguesa en móvil */
+    #mobileMenu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    #mobileMenu.open {
+      max-height: 360px;
+      opacity: 1;
+    }
 
-        header {
-            padding: 40px 20px;
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(255, 192, 203, 0.4);
-            backdrop-filter: blur(10px);
-            margin-bottom: 40px;
-            border: 2px solid rgba(255, 255, 255, 0.5);
-        }
+    /* Aparición suave al hacer scroll */
+    .revelar {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        header h1 {
-            font-size: 3.5em;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
-        }
-        
-        header p {
-            font-size: 1.1em;
-            color: #795548;
-        }
+    /* Transición del modal reproductor */
+    .modal-fondo {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-fondo.abierto {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-        /* Contadores */
-        .timers {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 40px;
-        }
 
-        .timer-box {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-            flex: 1;
-            min-width: 280px;
-            border: 2px dashed var(--secondary-color);
-            transition: transform 0.3s;
-        }
-
-        .timer-box:hover {
-            transform: translateY(-5px);
-        }
-
-        .timer-box h2 {
-            margin-top: 0;
-            font-size: 2.2em;
-        }
-
-        .time-display {
-            font-size: 1.1em;
-            font-weight: 600;
-            color: #c2185b;
-            background: #fce4ec;
-            padding: 10px;
-            border-radius: 10px;
-            margin-top: 15px;
-        }
-
-        /* Música */
-        .media-section {
-            background: rgba(255, 255, 255, 0.6);
-            padding: 20px;
-            border-radius: 20px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        
-        audio {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 30px;
-            outline: none;
-        }
-
-        /* Galería Polaroid interactiva */
-        .gallery-section {
-            margin-bottom: 50px;
-        }
-        
-        .gallery-section h2 {
-            font-size: 2.8em;
-            margin-bottom: 5px;
-        }
-
-        .gallery {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 35px;
-            margin-top: 30px;
-        }
-
-        .polaroid {
-            background: white;
-            padding: 15px 15px 45px 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            transform: rotate(-3deg);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            width: 260px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .polaroid:nth-child(even) {
-            transform: rotate(4deg);
-        }
-
-        .polaroid:nth-child(3n) {
-            transform: rotate(-2deg);
-        }
-
-        .polaroid:hover {
-            transform: scale(1.08) rotate(0deg);
-            z-index: 20;
-            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.3);
-        }
-
-        .polaroid img {
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-            border: 1px solid #f0f0f0;
-            border-radius: 4px;
-        }
-
-        .polaroid p {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8em;
-            margin: 15px 0 0 0;
-            color: #333;
-        }
-        
-        .upload-hint {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(255,255,255,0.9);
-            color: var(--primary-color);
-            padding: 10px 15px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            font-weight: bold;
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
-        
-        .polaroid:hover .upload-hint {
-            opacity: 1;
-        }
-
-        .file-input {
-            display: none;
-        }
-
-        /* Añadidos para el nuevo botón y texto editable */
-        .btn-add-memory {
-            background: rgba(255, 255, 255, 0.8);
-            color: var(--primary-color);
-            padding: 12px 30px;
-            border: 2px dashed var(--primary-color);
-            border-radius: 30px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-            margin-top: 20px;
-        }
-
-        .btn-add-memory:hover {
-            background: var(--primary-color);
-            color: white;
-            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .polaroid p[contenteditable="true"] {
-            outline: none;
-            border-bottom: 1px dashed transparent;
-            transition: border-bottom 0.3s;
-            min-width: 100px;
-            cursor: text;
-        }
-
-        .polaroid p[contenteditable="true"]:focus,
-        .polaroid p[contenteditable="true"]:hover {
-            border-bottom: 1px dashed var(--primary-color);
-        }
-
-        /* Botón para eliminar recuerdo */
-        .btn-delete {
-            position: absolute;
-            top: -10px;
-            right: -10px;
-            background: white;
-            color: #d81b60;
-            border: 2px solid #d81b60;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: 0.3s;
-            z-index: 30;
-        }
-
-        .btn-delete:hover {
-            background: #d81b60;
-            color: white;
-            transform: scale(1.1);
-        }
-
-        /* Razones */
-        .reasons {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 40px;
-            border-radius: 25px;
-            margin-bottom: 50px;
-            text-align: left;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            border: 1px solid white;
-        }
-
-        .reasons h2 {
-            text-align: center;
-            font-size: 2.8em;
-            margin-top: 0;
-        }
-
-        .reasons ul {
-            list-style-type: none;
-            padding: 0;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .reasons li {
-            font-size: 1.15em;
-            margin: 18px 0;
-            padding-left: 40px;
-            position: relative;
-            line-height: 1.5;
-        }
-
-        .reasons li::before {
-            content: '💖';
-            position: absolute;
-            left: 0;
-            top: 2px;
-            font-size: 1.2em;
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-
-        /* Rincón de disculpas */
-        .apology {
-            background: #ffebee;
-            padding: 50px 30px;
-            border-radius: 25px;
-            margin-bottom: 40px;
-            border: 3px solid #ffcdd2;
-            box-shadow: 0 10px 30px rgba(255, 205, 210, 0.5);
-            position: relative;
-        }
-        
-        .apology h2 {
-            font-size: 2.8em;
-            margin-top: 0;
-        }
-
-        .apology p {
-            font-size: 1.1em;
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-        }
-
-        .buttons-container {
-            position: relative;
-            height: 120px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-        }
-
-        button {
-            padding: 12px 35px;
-            font-size: 1.2em;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            transition: all 0.3s;
-            z-index: 10;
-        }
-
-        #btn-yes {
-            background: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
-        }
-
-        #btn-yes:hover {
-            background: #c2185b;
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.6);
-        }
-
-        #btn-no {
-            background: #e0e0e0;
-            color: #555;
-            position: absolute;
-            /* Inicia en una posición relativa al centro */
-            left: calc(50% + 80px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        /* Vales Canjeables */
-        .coupons-section {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 40px;
-            border-radius: 25px;
-            margin-bottom: 50px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            border: 1px solid white;
-        }
-
-        .coupons-section h2 {
-            font-size: 2.8em;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-
-        .coupons-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .coupon {
-            background: #fff0f5;
-            border: 2px dashed var(--primary-color);
-            border-radius: 15px;
-            padding: 20px;
-            width: 220px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .coupon:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.2);
-        }
-
-        .coupon h4 {
-            color: var(--primary-color);
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8em;
-            margin: 0 0 10px 0;
-        }
-
-        .coupon p {
-            font-size: 0.95em;
-            color: var(--text-color);
-            margin-bottom: 20px;
-        }
-
-        .btn-redeem {
-            background: #f8bbd0;
-            color: #d81b60;
-            padding: 8px 15px;
-            border: 2px solid #f8bbd0;
-            border-radius: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s, color 0.3s;
-            position: relative;
-            z-index: 10;
-        }
-
-        .btn-redeem:hover {
-            background: #d81b60;
-            color: white;
-            border-color: #d81b60;
-        }
-
-        .coupon.redeemed {
-            opacity: 0.5;
-            filter: grayscale(0.8);
-            pointer-events: none;
-        }
-
-        /* Modal personalizado en lugar de alert() */
-        #custom-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0,0,0,0.5);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(5px);
-        }
-        
-        .modal-content {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 400px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-        
-        @keyframes popIn {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        
-        .modal-content h3 {
-            font-size: 2.5em;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-        
-        .modal-content p {
-            font-size: 1.1em;
-            margin-bottom: 25px;
-        }
-        
-        .close-modal {
-            background: var(--primary-color);
-            color: white;
-            padding: 10px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-        }
-
-        /* Animación Final de Beso y Abrazo */
-        .animation-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            height: 100px;
-            margin: 20px auto 40px;
-            position: relative;
-            font-size: 4rem;
-        }
-        .figure {
-            position: relative;
-            transition: transform 0.3s;
-            user-select: none;
-        }
-        .figure1 {
-            animation: moveRight 4s infinite ease-in-out;
-            z-index: 2;
-        }
-        .figure2 {
-            animation: bounce 4s infinite ease-in-out;
-            z-index: 1;
-        }
-        .heart-kiss {
-            position: absolute;
-            font-size: 2.5rem;
-            opacity: 0;
-            animation: floatHeart 4s infinite ease-in-out;
-            top: -20px;
-            left: 50%;
-        }
-        @keyframes moveRight {
-            0%, 15% { transform: translateX(-70px); }
-            35%, 65% { transform: translateX(-5px) rotate(15deg); }
-            85%, 100% { transform: translateX(-70px); }
-        }
-        @keyframes bounce {
-            0%, 15% { transform: translateX(20px); }
-            35%, 65% { transform: translateX(20px) scale(1.05) rotate(-5deg); }
-            85%, 100% { transform: translateX(20px); }
-        }
-        @keyframes floatHeart {
-            0%, 35% { opacity: 0; transform: translate(-50%, 0) scale(0); }
-            45% { opacity: 1; transform: translate(-50%, -30px) scale(1.2); }
-            60% { opacity: 1; transform: translate(-50%, -45px) scale(1); }
-            70%, 100% { opacity: 0; transform: translate(-50%, -55px) scale(0); }
-        }
-
-        @media (max-width: 768px) {
-            header h1 { font-size: 2.5em; }
-            .timer-box h2 { font-size: 1.8em; }
-            .buttons-container { height: 200px; flex-direction: column; }
-            #btn-no { left: 50%; transform: translateX(-50%); top: 80px; }
-        }
-    </style>
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-editorial-rosa selection:text-editorial-texto">
 
-    <!-- Lluvia de corazones (se llena con JS) -->
-    <div id="hearts-container"></div>
+  <!-- =================================================================
+       BARRA SUPERIOR FIJA (Una sola línea, limpia y responsiva)
+       ================================================================= -->
+  <header class="sticky top-0 z-50 bg-editorial-crema/90 backdrop-blur-md border-b border-editorial-borde/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
 
-    <div class="container">
-        <header>
-            <h1>Para mi hermosa esposa, Nanlly ❤️</h1>
-            <p>Un pequeño rincón digital, diseñado por Kevin, para recordarte lo inmenso que es mi amor por ti.</p>
-        </header>
+      <!-- Izquierda: Logo MILUVIBES -->
+      <a href="#inicio" class="whitespace-nowrap shrink-0 flex items-baseline gap-1 group">
+        <span class="font-serif text-2xl sm:text-[1.7rem] font-semibold tracking-[0.14em] text-editorial-texto uppercase">
+          MILUVIBES
+        </span>
+        <span class="w-2 h-2 rounded-full bg-editorial-acento group-hover:bg-editorial-acentoOscuro transition-colors" aria-hidden="true"></span>
+      </a>
 
-        <section class="timers">
-            <div class="timer-box">
-                <h2>El inicio de nuestra historia</h2>
-                <p>Desde aquel mágico <strong>9 de agosto de 2019</strong>, cuando decidimos caminar juntos...</p>
-                <div id="timer-novios" class="time-display">Calculando nuestro amor...</div>
+      <!-- Centro: Enlaces en UNA SOLA LÍNEA (escritorio) -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center justify-center gap-6 lg:gap-8">
+        <a href="#inicio" class="whitespace-nowrap text-sm tracking-wide text-editorial-suave hover:text-editorial-texto transition-colors">Inicio</a>
+        <a href="#sobre-mi" class="whitespace-nowrap text-sm tracking-wide text-editorial-suave hover:text-editorial-texto transition-colors">Sobre mí</a>
+        <a href="#portafolio" class="whitespace-nowrap text-sm tracking-wide text-editorial-suave hover:text-editorial-texto transition-colors">Portafolio</a>
+        <a href="#marcas" class="whitespace-nowrap text-sm tracking-wide text-editorial-suave hover:text-editorial-texto transition-colors">Marcas</a>
+        <a href="#tarifas" class="whitespace-nowrap text-sm tracking-wide text-editorial-suave hover:text-editorial-texto transition-colors">Tarifas</a>
+      </nav>
+
+      <!-- Derecha: Botón Contacto + Botón hamburguesa (móvil) -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#contacto" class="whitespace-nowrap shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-editorial-texto text-editorial-crema text-xs sm:text-sm font-medium tracking-wide hover:bg-editorial-acentoOscuro transition-colors shadow-sm">
+          Contacto
+        </a>
+
+        <button id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-editorial-borde bg-white/80 text-editorial-texto hover:bg-editorial-rosa transition-colors shrink-0">
+          <!-- Ícono hamburguesa -->
+          <svg id="iconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <!-- Ícono cerrar -->
+          <svg id="iconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <nav id="mobileMenu" aria-label="Navegación móvil" class="md:hidden bg-editorial-crema/95 backdrop-blur-md border-t border-editorial-borde/70">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
+        <a href="#inicio" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-editorial-texto hover:bg-editorial-rosa transition-colors">Inicio</a>
+        <a href="#sobre-mi" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-editorial-texto hover:bg-editorial-rosa transition-colors">Sobre mí</a>
+        <a href="#portafolio" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-editorial-texto hover:bg-editorial-rosa transition-colors">Portafolio</a>
+        <a href="#marcas" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-editorial-texto hover:bg-editorial-rosa transition-colors">Marcas</a>
+        <a href="#tarifas" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-editorial-texto hover:bg-editorial-rosa transition-colors">Tarifas</a>
+        <a href="#contacto" class="mobile-link mt-2 px-4 py-3 rounded-xl text-sm font-semibold text-center bg-editorial-texto text-editorial-crema hover:bg-editorial-acentoOscuro transition-colors">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         1. HERO (Gran 'M' decorativa + foto de perfil en marco ovalado)
+         ================================================================= -->
+    <section id="inicio" class="relative bg-editorial-crema overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-editorial-borde/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Columna izquierda -->
+        <div class="md:col-span-7 relative flex flex-col items-center md:items-start text-center md:text-left revelar">
+          <!-- Gran letra decorativa 'M' -->
+          <span aria-hidden="true"
+            class="pointer-events-none select-none font-serif text-[16rem] sm:text-[22rem] lg:text-[26rem] leading-none text-editorial-arena absolute -top-16 sm:-top-24 left-1/2 -translate-x-1/2 md:left-2 md:translate-x-0 z-0">
+            M
+          </span>
+
+          <div class="relative z-10 w-full pt-4 md:pl-8">
+            <p class="text-xs sm:text-sm font-medium tracking-[0.32em] uppercase text-editorial-suave mb-4">
+              Creadora UGC
+            </p>
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium tracking-[0.06em] leading-[1.02] text-editorial-texto uppercase mb-7">
+              MILUVIBES
+              <span class="block mt-1 font-normal text-editorial-acentoOscuro">UGC</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-editorial-suave font-light leading-relaxed max-w-md mx-auto md:mx-0 mb-8">
+              Contenido auténtico, cálido y estético para marcas de belleza, cuidado de la piel, cabello, hogar, compras y tips diarios.
+            </p>
+
+            <!-- Enlaces rápidos -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a id="heroTiktokLink" href="https://www.tiktok.com/@miluvibes.ugc" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-editorial-rosa border border-editorial-borde text-editorial-texto text-xs sm:text-sm font-medium hover:bg-editorial-arena transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                <span id="heroTiktokHandle">@miluvibes.ugc</span>
+              </a>
+
+              <a id="heroEmailLink" href="mailto:Miluvibesugc@gmail.com"
+                aria-label="Enviar correo a Miluvibesugc"
+                class="w-10 h-10 rounded-full bg-white border border-editorial-borde text-editorial-texto flex items-center justify-center hover:bg-editorial-lavanda transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+              </a>
             </div>
-            <div class="timer-box">
-                <h2>Nuestra Boda</h2>
-                <p>Desde nuestro gran sí frente al altar, el <strong>2 de junio de 2021</strong>...</p>
-                <div id="timer-boda" class="time-display">Calculando nuestro amor...</div>
-            </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="media-section">
-            <audio id="main-audio" controls loop autoplay>
-                <!-- Enlace directo configurado para la melodía de Perfect -->
-                <source src="https://audio.com/wilfredroy97/audio/ed-sheeran-perfect" type="audio/mpeg">
-                Tu navegador no soporta el audio.
-            </audio>
-            <div style="margin-top: 15px;">
-                <button class="btn-add-memory" onclick="document.getElementById('audio-upload').click()" style="font-size: 0.9em; padding: 8px 20px;">🎵 Cambiar Canción</button>
-                <input type="file" id="audio-upload" class="file-input" accept="audio/*" onchange="changeAudio(event)">
-                <button class="btn-add-memory" onclick="changeAudioByUrl()" style="font-size: 0.9em; padding: 8px 20px; margin-left: 10px;">🔗 Poner Enlace MP3</button>
+        <div class="md:col-span-5 flex justify-center md:justify-end relative z-10 revelar">
+          <div class="w-64 sm:w-72 lg:w-80 aspect-[3/4] rounded-[999px] p-2.5 bg-editorial-rosa border border-editorial-borde shadow-suave">
+            <div class="w-full h-full rounded-[999px] overflow-hidden">
+              <img
+                id="heroProfileImg"
+                src="https://placehold.co/600x800/FDE8E8/2C221E?text=Tu+Foto+Aqu%C3%AD"
+                onerror="this.src='https://placehold.co/600x800/FDE8E8/2C221E?text=Tu+Foto+Aqu%C3%AD'"
+                alt="Foto de perfil de Miluvibesugc"
+                class="w-full h-full object-cover object-top scale-[1.12]"
+              />
             </div>
-            <p style="font-size: 0.8em; color: #795548; margin-top: 10px;">(Nota: Si tu navegador bloquea el sonido automático, dale Play ▶️)</p>
-        </section>
+          </div>
+        </div>
+    </section>
 
-        <section class="gallery-section">
-            <h2>Nuestros Recuerdos</h2>
-            <p style="color: #795548; font-weight: 300;"><em>(Haz clic en la foto para cambiarla, o dale clic al texto para escribir tu propio título)</em></p>
-            <div class="gallery" id="gallery-container">
-                <!-- Foto 1 -->
-                <div class="polaroid" onclick="if(event.target.tagName !== 'P') document.getElementById('file1').click()">
-                    <img src="https://images.unsplash.com/photo-1518199266791-5375a8319d40?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Inicios">
-                    <div class="upload-hint">Cambiar Foto</div>
-                    <input type="file" id="file1" class="file-input" accept="image/*" onchange="previewImage(event, this)">
-                    <p contenteditable="true" onclick="event.stopPropagation()">Donde todo empezó</p>
-                </div>
-                <!-- Foto 2 -->
-                <div class="polaroid" onclick="if(event.target.tagName !== 'P') document.getElementById('file2').click()">
-                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Aventuras">
-                    <div class="upload-hint">Cambiar Foto</div>
-                    <input type="file" id="file2" class="file-input" accept="image/*" onchange="previewImage(event, this)">
-                    <p contenteditable="true" onclick="event.stopPropagation()">Nuestras aventuras</p>
-                </div>
-                <!-- Foto 3 -->
-                <div class="polaroid" onclick="if(event.target.tagName !== 'P') document.getElementById('file3').click()">
-                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Boda">
-                    <div class="upload-hint">Cambiar Foto</div>
-                    <input type="file" id="file3" class="file-input" accept="image/*" onchange="previewImage(event, this)">
-                    <p contenteditable="true" onclick="event.stopPropagation()">El mejor día</p>
-                </div>
-            </div>
-            <div style="margin-top: 30px;">
-                <button class="btn-add-memory" onclick="document.getElementById('new-memory-file').click()">➕ Añadir un nuevo recuerdo</button>
-                <input type="file" id="new-memory-file" class="file-input" accept="image/*" onchange="createNewMemory(event)">
-            </div>
-        </section>
+    <!-- =================================================================
+         2. SECCIÓN 'sobre mí' (Caligrafía superpuesta + foto editorial)
+         ================================================================= -->
+    <section id="sobre-mi" class="relative bg-editorial-lavanda py-20 sm:py-24 lg:py-28 overflow-hidden border-b border-editorial-borde/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-12 items-center relative z-10">
 
-        <section class="reasons">
-            <h2>Razones por las que te amo infinitamente</h2>
-            <ul>
-                <li>Por tu sonrisa preciosa que ilumina hasta mis días más grises.</li>
-                <li>Por la forma en que me apoyas en cada uno de mis proyectos y locuras (como cuando me tienes paciencia arreglando y armando computadoras o redes).</li>
-                <li>Por tu infinita ternura y la forma en la que me miras, haciéndome sentir el hombre más afortunado.</li>
-                <li>Porque desde aquel 9 de agosto de 2019, mi vida encontró su propósito más hermoso a tu lado.</li>
-                <li>Por cómo cuidas de nuestro hogar en Armenia y te preocupas de que estemos siempre bien.</li>
-                <li>Porque eres mi compañera perfecta, mi cómplice, mi mejor amiga y mi esposa amada.</li>
-                <li>Por ese beso de buenos días que me da energía para enfrentar cualquier reto.</li>
-                <li>Porque no importa dónde estemos o a dónde vayamos a vivir después, mi verdadero hogar siempre será donde estés tú.</li>
+        <!-- Foto editorial (se cambia en CONFIG.aboutImage) -->
+        <div class="md:col-span-5 flex justify-center revelar">
+          <div class="relative w-full max-w-[330px] pb-8 pr-6">
+            <div class="w-4/5 aspect-[4/5] rounded-2xl bg-editorial-arena border border-white/80 shadow-suave"></div>
+            <div class="w-4/5 aspect-[4/5] rounded-2xl overflow-hidden shadow-telefono border-4 border-editorial-crema absolute right-0 bottom-0 bg-editorial-rosa">
+              <img
+                id="aboutEditorialImg"
+                src="https://placehold.co/600x750/F3E5DC/2C221E?text=Sobre+M%C3%AD"
+                onerror="this.src='https://placehold.co/600x750/F3E5DC/2C221E?text=Sobre+M%C3%AD'"
+                alt="Foto editorial de Miluvibesugc"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Texto de presentación -->
+        <div class="md:col-span-7 revelar">
+          <p class="text-xs font-semibold tracking-[0.26em] uppercase text-editorial-acentoOscuro mb-2">
+            Conóceme
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-editorial-texto mb-6">
+            ¡Hola, soy <span class="italic">Miluvibes!</span>
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-editorial-suave font-light leading-relaxed max-w-xl">
+            <p>
+              Soy creadora de contenido UGC enfocada en piezas auténticas, cercanas y visualmente cuidadas para marcas de <strong class="font-medium text-editorial-texto">belleza, cuidado de la piel, cabello, hogar, compras y tips</strong>.
+            </p>
+            <p>
+              Me apasiona crear videos con luz natural, narrativas reales y edición limpia para que cada contenido se sienta orgánico en TikTok e Instagram —no como un anuncio tradicional— generando confianza genuina desde el primer segundo.
+            </p>
+            <div class="pt-2">
+              <p class="font-medium text-editorial-texto mb-2">Ayudo a las marcas a:</p>
+              <ul class="space-y-1.5 pl-4 list-disc marker:text-editorial-acento">
+                <li>Aumentar su visibilidad con una estética suave y memorable.</li>
+                <li>Conectar de forma real con su comunidad ideal.</li>
+                <li>Impulsar conversiones mediante reseñas, tutoriales y demostraciones honestas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caligrafía decorativa superpuesta -->
+      <span aria-hidden="true"
+        class="pointer-events-none select-none font-script text-[5.5rem] sm:text-[8.5rem] lg:text-[10.5rem] leading-none text-editorial-crema/90 absolute -bottom-4 right-4 sm:right-12 z-0">
+        sobre mí
+      </span>
+    </section>
+
+    <!-- =================================================================
+         3. PORTAFOLIO DE VIDEO (Título vertical + 7 mockups de smartphone)
+         ================================================================= -->
+    <section id="portafolio" class="bg-editorial-crema py-20 sm:py-28 border-b border-editorial-borde/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Fila superior: título vertical + 3 videos -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-12 revelar">
+          <div class="md:col-span-2 flex justify-center md:justify-start">
+            <h2 class="md:hidden font-serif text-3xl sm:text-4xl tracking-[0.16em] uppercase text-editorial-texto text-center">
+              Portafolio de Video
+            </h2>
+            <div class="hidden md:flex items-center justify-center gap-2 py-4">
+              <span class="titulo-vertical font-serif text-4xl lg:text-[2.6rem] tracking-[0.14em] uppercase text-editorial-texto leading-none">
+                de Video
+              </span>
+              <span class="titulo-vertical font-serif text-4xl lg:text-[2.6rem] tracking-[0.14em] uppercase text-editorial-acentoOscuro leading-none">
+                Portafolio
+              </span>
+            </div>
+          </div>
+
+          <div id="videoRowTop" class="md:col-span-10 grid grid-cols-1 sm:grid-cols-3 gap-7 lg:gap-8">
+            <!-- Renderizado automáticamente desde CONFIG.videos[0..2] -->
+          </div>
+        </div>
+
+        <!-- Fila inferior: 4 videos -->
+        <div id="videoRowBottom" class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 revelar">
+          <!-- Renderizado automáticamente desde CONFIG.videos[3..6] -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. MARCAS CON LAS QUE HE TRABAJADO
+         ================================================================= -->
+    <section id="marcas" class="bg-editorial-arena/70 py-20 sm:py-24 border-b border-editorial-borde/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 revelar">
+        <div class="text-center mb-12 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+          <span class="font-script text-5xl sm:text-6xl text-editorial-texto leading-none">marcas</span>
+          <h2 class="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-editorial-texto">
+            con las que he trabajado
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif text-base tracking-[0.12em] uppercase text-editorial-texto">Aura Hair</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif italic text-lg text-editorial-texto">Lumière</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif text-sm tracking-[0.14em] uppercase text-editorial-texto">Casa Miel</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif text-sm tracking-[0.14em] uppercase text-editorial-texto">Solis Skin</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif italic text-lg text-editorial-texto">Seda Care</div>
+
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif text-sm tracking-[0.12em] uppercase text-editorial-texto">Vela Studio</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif text-sm tracking-[0.12em] uppercase text-editorial-texto">Alma Botánica</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif italic text-lg text-editorial-texto">Bruma Hogar</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema border border-editorial-borde flex items-center justify-center px-3 text-center font-serif text-sm tracking-[0.12em] uppercase text-editorial-texto">Rosa Viva</div>
+          <div class="h-16 sm:h-20 rounded-xl bg-editorial-crema/70 border border-dashed border-editorial-borde flex items-center justify-center px-3 text-center font-serif italic text-sm text-editorial-suave">Tu Marca Aquí</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. SECCIÓN TARIFAS
+         ================================================================= -->
+    <section id="tarifas" class="bg-editorial-crema py-20 sm:py-24 border-b border-editorial-borde/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 revelar">
+        <div class="border-b border-editorial-borde pb-5 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <h2 class="font-serif text-5xl sm:text-6xl tracking-[0.1em] uppercase text-editorial-texto leading-none">
+            Tarifas
+          </h2>
+          <p class="text-xs tracking-[0.18em] uppercase text-editorial-suave">
+            Valores base en USD &bull; Paquetes personalizados disponibles
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-2xl bg-editorial-rosa/70 border border-editorial-borde p-6 flex flex-col shadow-suave">
+            <h3 class="text-xs font-bold tracking-[0.2em] uppercase text-editorial-texto mb-5 pb-3 border-b border-editorial-borde/80">
+              Videos UGC
+            </h3>
+            <ul class="space-y-3.5 text-sm text-editorial-suave flex-1">
+              <li class="flex justify-between gap-3">
+                <span>1 Video UGC<br /><span class="text-xs opacity-80">15–60 segundos</span></span>
+                <span class="font-semibold text-editorial-texto">$120</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>Paquete 3 Videos</span>
+                <span class="font-semibold text-editorial-texto">$300</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>Paquete 5 Videos</span>
+                <span class="font-semibold text-editorial-texto">$450</span>
+              </li>
             </ul>
-        </section>
+          </div>
 
-        <section class="apology">
-            <h2>Rincón de Emergencia (Si me porto mal 🥺)</h2>
-            <p>Mi amorcito, si alguna vez cometí un error, fui terco o hice algo que te molestó... quiero pedirte perdón desde lo más profundo de mi corazón. Eres mi mayor tesoro. ¿Me perdonas?</p>
-            <div class="buttons-container" id="dodge-container">
-                <button id="btn-yes" onclick="showForgivenessModal()">¡Sí, te perdono!</button>
-                <button id="btn-no" onmouseover="dodgeButton()" onclick="dodgeButton()">Aún estoy enojada (No)</button>
-            </div>
-        </section>
-        
-        <section class="coupons-section">
-            <h2>Vales de Amor Canjeables</h2>
-            <p style="color: #795548; font-weight: 300;">(Úsalos sabiamente, mi vida. Tienen vigencia eterna y me comprometen legal y amorosamente a cumplirlos) 💖</p>
-            <div class="coupons-container">
-                <div class="coupon" id="coupon-1">
-                    <h4>Vale por</h4>
-                    <p>Un masaje relajante de 30 minutos, con mucho amor.</p>
-                    <button class="btn-redeem" onclick="redeemCoupon(1, '¡Vale Canjeado! 💆‍♀️', 'Prepárate para relajarte, mi amor. El masajista Kevin está a tu entera disposición.')">Canjear</button>
-                </div>
-                <div class="coupon" id="coupon-2">
-                    <h4>Vale por</h4>
-                    <p>Una cena romántica preparada especialmente por tu esposo.</p>
-                    <button class="btn-redeem" onclick="redeemCoupon(2, '¡Vale Canjeado! 🍽️', 'Menú del día: Mucho amor y la comida favorita de mi esposa hermosa. ¡Yo cocino hoy!')">Canjear</button>
-                </div>
-                <div class="coupon" id="coupon-3">
-                    <h4>Vale por</h4>
-                    <p>Tener la razón indiscutiblemente en cualquier discusión.</p>
-                    <button class="btn-redeem" onclick="redeemCoupon(3, '¡Vale Canjeado! 👑', '¡Tienes toda la razón, mi reina! Fin del comunicado. (Incluso si no la tienes, hoy sí la tienes).')">Canjear</button>
-                </div>
-                <div class="coupon" id="coupon-4">
-                    <h4>Vale por</h4>
-                    <p>Un fin de semana de películas, snacks ricos y puros mimos.</p>
-                    <button class="btn-redeem" onclick="redeemCoupon(4, '¡Vale Canjeado! 🍿', 'Prepara tu cobija favorita que este fin de semana no salimos de la cama. ¡Te amo!')">Canjear</button>
-                </div>
-                <div class="coupon" id="coupon-5">
-                    <h4>Vale por</h4>
-                    <p>Un abrazo infinito y muchos besos en cualquier momento.</p>
-                    <button class="btn-redeem" onclick="redeemCoupon(5, '¡Vale Canjeado! 🥰', '¡Ven aquí ahora mismo! Te voy a llenar de besos mi amor preciosa.')">Canjear</button>
-                </div>
-                <!-- Nuevo Vale 6 -->
-                <div class="coupon" id="coupon-6">
-                    <h4>Vale por</h4>
-                    <p>100.000 COP libres para lo que tú quieras, en donde tú quieras.</p>
-                    <button class="btn-redeem" onclick="redeemCoupon(6, '¡Vale Canjeado! 💸', '¡Aprobado mi amor! Tienes 100.000 COP listos para consentirte. Gástalos en lo que te haga más feliz hoy mismo.')">Canjear</button>
-                </div>
-            </div>
-        </section>
+          <div class="rounded-2xl bg-editorial-arena/70 border border-editorial-borde p-6 flex flex-col shadow-suave">
+            <h3 class="text-xs font-bold tracking-[0.2em] uppercase text-editorial-texto mb-5 pb-3 border-b border-editorial-borde/80">
+              Guion y Voz en Off
+            </h3>
+            <ul class="space-y-3.5 text-sm text-editorial-suave flex-1">
+              <li class="flex justify-between gap-3">
+                <span>Con guion de la marca</span>
+                <span class="font-semibold text-editorial-texto">+$25</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>Guion redactado por mí</span>
+                <span class="font-semibold text-editorial-texto">+$45</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>Solo voz en off</span>
+                <span class="font-semibold text-editorial-texto">+$55</span>
+              </li>
+            </ul>
+          </div>
 
-        <!-- Animación de abrazo -->
-        <div class="animation-wrapper">
-            <div class="heart-kiss">💖</div>
-            <div class="figure figure1">👦🏻</div>
-            <div class="figure figure2">👧🏻</div>
+          <div class="rounded-2xl bg-editorial-lavanda/70 border border-editorial-borde p-6 flex flex-col shadow-suave">
+            <h3 class="text-xs font-bold tracking-[0.2em] uppercase text-editorial-texto mb-5 pb-3 border-b border-editorial-borde/80">
+              Derechos de Uso
+            </h3>
+            <ul class="space-y-3.5 text-sm text-editorial-suave flex-1">
+              <li class="flex justify-between gap-3">
+                <span>Material en bruto</span>
+                <span class="font-semibold text-editorial-texto">+$50</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>Pauta pagada 30 días</span>
+                <span class="font-semibold text-editorial-texto">+$100</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>Uso total / Spark Ads<br /><span class="text-xs opacity-80">Tarifa mensual</span></span>
+                <span class="font-semibold text-editorial-texto">+$180</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-editorial-rosa/40 border border-editorial-borde p-6 flex flex-col shadow-suave">
+            <h3 class="text-xs font-bold tracking-[0.2em] uppercase text-editorial-texto mb-5 pb-3 border-b border-editorial-borde/80">
+              Fotografía
+            </h3>
+            <ul class="space-y-3.5 text-sm text-editorial-suave flex-1">
+              <li class="flex justify-between gap-3">
+                <span>3 Fotos UGC</span>
+                <span class="font-semibold text-editorial-texto">$90</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>5 Fotos UGC</span>
+                <span class="font-semibold text-editorial-texto">$135</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span>10 Fotos UGC</span>
+                <span class="font-semibold text-editorial-texto">$240</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. TESTIMONIO EDITORIAL
+         ================================================================= -->
+    <section class="relative bg-editorial-rosa/80 py-20 sm:py-24 overflow-hidden border-b border-editorial-borde/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 relative revelar">
+        <span aria-hidden="true"
+          class="font-serif text-[7rem] sm:text-[9rem] leading-none text-editorial-acento/55 absolute -top-10 -left-1 sm:-left-8 select-none">
+          “
+        </span>
+
+        <blockquote class="relative z-10 text-center px-4 sm:px-10">
+          <p class="font-serif text-xl sm:text-2xl lg:text-[1.7rem] tracking-[0.04em] leading-relaxed text-editorial-texto">
+            Trabajar con Miluvibesugc fue un sueño. Entregó contenido de altísima calidad, fiel a la estética de nuestra marca, cuidando cada detalle. Su creatividad y naturalidad se sienten auténticas y cercanas. ¡Definitivamente volveremos a colaborar!
+          </p>
+          <footer class="mt-8">
+            <p class="font-script text-4xl text-editorial-texto leading-none">Valentina M.</p>
+            <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-editorial-suave mt-2">
+              Directora de Marca &bull; Belleza y Cuidado de la Piel
+            </p>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. ¿QUÉ ES UGC? / ¿POR QUÉ UGC?
+         ================================================================= -->
+    <section id="que-es-ugc" class="bg-editorial-crema py-20 sm:py-24 border-b border-editorial-borde/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 lg:gap-14 revelar">
+        <div class="rounded-2xl bg-editorial-arena/65 border border-editorial-borde p-8">
+          <h2 class="font-serif text-3xl tracking-[0.1em] uppercase text-editorial-texto mb-4">
+            ¿Qué es UGC?
+          </h2>
+          <p class="text-sm sm:text-base text-editorial-suave font-light leading-relaxed">
+            El <strong class="font-medium text-editorial-texto">contenido generado por usuarios (UGC)</strong> son videos y fotografías reales creados por personas cotidianas para marcas que buscan conectar de forma honesta. Está pensado para plataformas como TikTok e Instagram y se siente cercano —como la recomendación de una amiga—, no como un comercial tradicional.
+          </p>
         </div>
 
-        <footer style="margin-top: 40px; padding-bottom: 20px; color: #999; font-size: 0.9em;">
-            <p>Desarrollado con muchísimo amor por Kodenix (Kevin) exclusivo para su esposa Nanlly &copy; 2026</p>
-        </footer>
-    </div>
-
-    <!-- Modal personalizado de perdón y vales -->
-    <div id="custom-modal">
-        <div class="modal-content">
-            <h3 id="modal-title">¡Sabía que me perdonarías! 😍</h3>
-            <p id="modal-text">Te amo demasiado, mi Nanlly preciosa. Gracias por tu infinito amor y paciencia conmigo. Prometo compensártelo con muchos abrazos, besos y consentirte hoy. ❤️</p>
-            <button class="close-modal" onclick="closeModal()">¡Te amo Kevin!</button>
+        <div class="rounded-2xl bg-editorial-lavanda/65 border border-editorial-borde p-8">
+          <h2 class="font-serif text-3xl tracking-[0.1em] uppercase text-editorial-texto mb-4">
+            ¿Por qué UGC?
+          </h2>
+          <p class="text-sm sm:text-base text-editorial-suave font-light leading-relaxed">
+            ¿En quién confías más: en un anuncio frío o en una persona real compartiendo un producto que disfruta y usa en su rutina? El UGC genera <strong class="font-medium text-editorial-texto">confianza, cercanía y retención</strong>, ayudando a que tu marca se sienta humana y relevante desde el primer segundo.
+          </p>
         </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. FORMULARIO DE CONTACTO (Correo + WhatsApp + Resumen copiable)
+         ================================================================= -->
+    <section id="contacto" class="bg-editorial-rosa/50 py-20 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 revelar">
+        <div class="rounded-3xl bg-editorial-crema border border-editorial-borde p-7 sm:p-12 shadow-suave">
+          <div class="text-center mb-10">
+            <p class="font-script text-4xl sm:text-5xl text-editorial-acentoOscuro leading-none mb-2">trabajemos juntas</p>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.14em] uppercase text-editorial-texto">
+              Contacto
+            </h2>
+            <p class="text-sm text-editorial-suave font-light mt-3 max-w-lg mx-auto">
+              Cuéntame sobre tu marca y tu próxima campaña. Puedes enviarme tus datos por correo o directamente por WhatsApp.
+            </p>
+          </div>
+
+          <form id="contactForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nombre" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-editorial-texto mb-2">Nombre *</label>
+                <input id="nombre" type="text" required placeholder="Tu nombre"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-editorial-borde focus:border-editorial-acento focus:outline-none text-sm text-editorial-texto" />
+              </div>
+              <div>
+                <label for="marca" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-editorial-texto mb-2">Marca / Empresa</label>
+                <input id="marca" type="text" placeholder="Ej. Solis Skin"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-editorial-borde focus:border-editorial-acento focus:outline-none text-sm text-editorial-texto" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="correo" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-editorial-texto mb-2">Correo electrónico *</label>
+                <input id="correo" type="email" required placeholder="tu@marca.com"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-editorial-borde focus:border-editorial-acento focus:outline-none text-sm text-editorial-texto" />
+              </div>
+              <div>
+                <label for="asunto" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-editorial-texto mb-2">Asunto *</label>
+                <input id="asunto" type="text" required placeholder="Ej. Paquete de 3 Videos UGC"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-editorial-borde focus:border-editorial-acento focus:outline-none text-sm text-editorial-texto" />
+              </div>
+            </div>
+
+            <div>
+              <label for="mensaje" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-editorial-texto mb-2">Mensaje *</label>
+              <textarea id="mensaje" rows="4" required placeholder="Cuéntame sobre tu producto, objetivos y fechas ideales..."
+                class="w-full px-4 py-3 rounded-xl bg-white border border-editorial-borde focus:border-editorial-acento focus:outline-none text-sm text-editorial-texto resize-none"></textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-2">
+              <button id="sendEmailBtn" type="button"
+                class="py-3.5 px-5 rounded-xl bg-editorial-texto text-editorial-crema text-xs font-semibold tracking-[0.16em] uppercase hover:bg-editorial-acentoOscuro transition-colors">
+                Enviar por Correo
+              </button>
+              <button id="sendWhatsappBtn" type="button"
+                class="py-3.5 px-5 rounded-xl bg-editorial-arena border border-editorial-borde text-editorial-texto text-xs font-semibold tracking-[0.16em] uppercase hover:bg-editorial-lavanda transition-colors">
+                Enviar por WhatsApp
+              </button>
+            </div>
+
+            <!-- Resumen copiable -->
+            <div id="contactFeedback" class="hidden rounded-2xl bg-editorial-lavanda/70 border border-editorial-borde p-5 space-y-3">
+              <p id="feedbackText" class="text-sm font-medium text-editorial-texto"></p>
+              <pre id="summaryBox" class="whitespace-pre-wrap text-xs text-editorial-suave bg-white/85 rounded-xl p-3 border border-editorial-borde/70 font-sans"></pre>
+              <div class="flex flex-wrap items-center gap-3">
+                <button id="copySummaryBtn" type="button"
+                  class="px-4 py-2 rounded-lg bg-white border border-editorial-borde text-xs font-semibold text-editorial-texto hover:bg-editorial-rosa transition-colors">
+                  Copiar resumen
+                </button>
+                <span id="copiedNotice" class="hidden text-xs font-medium text-editorial-acentoOscuro">¡Resumen copiado!</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-editorial-crema border-t border-editorial-borde py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-editorial-suave">
+      <p class="font-serif text-lg tracking-[0.14em] uppercase text-editorial-texto">
+        Miluvibes<span class="text-editorial-acentoOscuro">ugc</span>
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a id="footerTiktokLink" href="https://www.tiktok.com/@miluvibes.ugc" target="_blank" rel="noopener noreferrer" class="hover:text-editorial-texto transition-colors">
+          @miluvibes.ugc
+        </a>
+        <a id="footerEmailLink" href="mailto:Miluvibesugc@gmail.com" class="hover:text-editorial-texto transition-colors">
+          Miluvibesugc@gmail.com
+        </a>
+      </div>
+      <p>&copy; <span id="year"></span> Miluvibesugc. Todos los derechos reservados.</p>
     </div>
+  </footer>
 
-    <script>
-        // --- VERSIÓN ADAPTADA PARA GOOGLE SITES ---
-        // Utiliza el almacenamiento interno del navegador (LocalStorage) en lugar de conexiones externas.
+  <!-- =================================================================
+       BOTONES FLOTANTES DISCRETOS (Gmail y WhatsApp)
+       ================================================================= -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 items-end">
+    <a id="floatWhatsappLink" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+      title="Escribir por WhatsApp"
+      class="flex items-center gap-2 bg-editorial-arena hover:bg-editorial-lavanda text-editorial-texto px-3.5 py-2.5 rounded-full shadow-flotante border border-editorial-borde transition-transform hover:scale-105">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span class="hidden sm:inline text-xs font-medium tracking-wide">WhatsApp</span>
+    </a>
 
-        // Variables de estado
-        let memories = JSON.parse(localStorage.getItem('nanlly_memories')) || [];
-        let savedAudio = localStorage.getItem('nanlly_audio');
-        let isFirstLoad = true;
+    <a id="floatGmailLink" href="mailto:Miluvibesugc@gmail.com"
+      aria-label="Escribir por Gmail"
+      title="Escribir por Gmail"
+      class="flex items-center gap-2 bg-white hover:bg-editorial-rosa text-editorial-texto px-3.5 py-2.5 rounded-full shadow-flotante border border-editorial-borde transition-transform hover:scale-105">
+      <svg class="w-4 h-4 text-editorial-acentoOscuro shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m22 7-10 6L2 7"></path>
+      </svg>
+      <span class="hidden sm:inline text-xs font-medium tracking-wide">Gmail</span>
+    </a>
+  </div>
 
-        // Cargar datos guardados
-        function loadSavedData() {
-            // Cargar audio
-            if (savedAudio && isFirstLoad) {
-                const audioPlayer = document.getElementById('main-audio');
-                audioPlayer.src = savedAudio;
-                isFirstLoad = false;
-            }
-            // Cargar recuerdos
-            renderDynamicMemories();
+  <!-- =================================================================
+       MODAL REPRODUCTOR DE VIDEO
+       ================================================================= -->
+  <div id="videoModal" class="modal-fondo fixed inset-0 z-50 bg-editorial-texto/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rounded-3xl bg-editorial-crema border border-editorial-borde max-w-sm w-full p-5 sm:p-6 shadow-telefono relative">
+      <button id="closeModalBtn" type="button" aria-label="Cerrar ventana"
+        class="absolute top-3.5 right-4 text-editorial-suave hover:text-editorial-texto text-2xl leading-none">
+        &times;
+      </button>
+
+      <p id="modalCategory" class="text-[10px] font-semibold tracking-[0.25em] uppercase text-editorial-acentoOscuro mb-1 text-center">
+        Categoría
+      </p>
+      <h3 id="modalTitle" class="font-serif text-2xl font-medium text-editorial-texto text-center mb-4">
+        Título del video
+      </h3>
+
+      <div id="modalMediaContainer" class="w-full aspect-[9/14] rounded-2xl overflow-hidden bg-editorial-rosa/50 border border-editorial-borde mb-4 flex items-center justify-center">
+        <!-- Aquí se inserta automáticamente <video> (si es .mp4/.webm/.mov) o la portada -->
+      </div>
+
+      <a id="modalExternalLink" href="https://www.tiktok.com/@miluvibes.ugc" target="_blank" rel="noopener noreferrer"
+        class="block w-full py-3 rounded-xl bg-editorial-texto text-editorial-crema text-xs font-semibold tracking-[0.16em] uppercase text-center hover:bg-editorial-acentoOscuro transition-colors">
+        Ver en TikTok
+      </a>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       SCRIPT PRINCIPAL — EDITA AQUÍ TUS DATOS, FOTOS Y VIDEOS
+       ================================================================= -->
+  <script>
+    /**
+     * =================================================================
+     *  CONFIG — ¡AQUÍ ES DONDE DEBES PONER TUS DATOS, FOTOS Y VIDEOS!
+     * =================================================================
+     *  Solo reemplaza lo que está entre comillas ' ... ' con tu propia
+     *  información y guarda el archivo. No necesitas tocar nada más.
+     */
+    const CONFIG = {
+      // 1. CORREO: Aquí debes pegar el correo electrónico a donde llegarán los datos del formulario.
+      email: 'Miluvibesugc@gmail.com',
+
+      // 2. WHATSAPP: Aquí debes pegar tu número de WhatsApp con el código de país,
+      //    SIN el signo +, SIN espacios y SIN guiones. (Ejemplo Colombia: '573001234567')
+      whatsappNumber: '573154345681',
+
+      // 3. USUARIO DE TIKTOK: Aquí debes escribir tu @usuario tal como quieres que se muestre en la página.
+      tiktokHandle: '@miluvibes.ugc',
+
+      // 4. ENLACE DE TIKTOK: Aquí debes pegar el enlace completo a tu perfil de TikTok.
+      tiktokUrl: 'https://www.tiktok.com/@miluvibes.ugc',
+
+      // 5. FOTO PRINCIPAL (HERO): Aquí debes pegar la URL o ruta local (ej. 'img/portada.jpg')
+      //    de la foto que va dentro del marco ovalado en la parte superior.
+      heroImage: 'https://drive.google.com/thumbnail?id=1U_XFUXf509qVuNi7chRgSQfCqA19hHOd&sz=w1200',
+
+      // 6. FOTO "SOBRE MÍ": Aquí debes pegar la URL o ruta local (ej. 'img/sobre-mi.jpg')
+      //    de la foto editorial que acompaña tu presentación en la sección "sobre mí".
+      aboutImage: 'https://drive.google.com/thumbnail?id=1oSRBKWpX0EGI7BPEaziudcFW80ebHbnm&sz=w1200',
+
+      // 7. VIDEOS DEL PORTAFOLIO (7 videos en total):
+      //    En cada bloque puedes cambiar:
+      //    - title: El título corto que aparece en el teléfono.
+      //    - category: La categoría que aparece arriba y debajo del teléfono.
+      //    - poster: La imagen de portada del video (URL o ruta local como 'img/video1.jpg').
+      //    - videoUrl: El enlace directo a tu video (.mp4 / .webm / .mov) para que se reproduzca
+      //                dentro de la página, O el enlace de tu video en TikTok.
+      videos: [
+        {
+          category: 'Cabello', // Categoría del video 1
+          title: 'Brillo y cuidado capilar', // Título del video 1
+          poster: 'https://placehold.co/450x800/FDE8E8/2C221E?text=Cabello', // Imagen de portada del video 1
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 1
+          bgClass: 'from-editorial-rosa via-[#FEF2F0] to-editorial-arena'
+        },
+        {
+          category: 'Cuidado de la piel', // Categoría del video 2
+          title: 'Rutina piel luminosa', // Título del video 2
+          poster: 'https://placehold.co/450x800/EDE7F6/2C221E?text=Skincare', // Imagen de portada del video 2
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 2
+          bgClass: 'from-editorial-lavanda via-[#F7F3FC] to-editorial-rosa'
+        },
+        {
+          category: 'Belleza', // Categoría del video 3
+          title: 'Favoritos de belleza', // Título del video 3
+          poster: 'https://placehold.co/450x800/F3E5DC/2C221E?text=Belleza', // Imagen de portada del video 3
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 3
+          bgClass: 'from-editorial-arena via-[#FAF2EC] to-editorial-rosa'
+        },
+        {
+          category: 'Compras', // Categoría del video 4
+          title: 'Unboxing real', // Título del video 4
+          poster: 'https://placehold.co/450x800/FDE8E8/2C221E?text=Compras', // Imagen de portada del video 4
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 4
+          bgClass: 'from-editorial-rosa via-[#FFF4EC] to-editorial-arena'
+        },
+        {
+          category: 'Hogar', // Categoría del video 5
+          title: 'Detalles acogedores', // Título del video 5
+          poster: 'https://placehold.co/450x800/F3E5DC/2C221E?text=Hogar', // Imagen de portada del video 5
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 5
+          bgClass: 'from-editorial-arena via-[#FAF4EF] to-editorial-lavanda'
+        },
+        {
+          category: 'Tips', // Categoría del video 6
+          title: '3 consejos rápidos', // Título del video 6
+          poster: 'https://placehold.co/450x800/EDE7F6/2C221E?text=Tips', // Imagen de portada del video 6
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 6
+          bgClass: 'from-editorial-lavanda via-[#F5F1FC] to-editorial-rosa'
+        },
+        {
+          category: 'Reseñas UGC', // Categoría del video 7
+          title: 'Reseña orgánica', // Título del video 7
+          poster: 'https://placehold.co/450x800/FDE8E8/2C221E?text=Rese%C3%B1a+UGC', // Imagen de portada del video 7
+          videoUrl: 'https://www.tiktok.com/@miluvibes.ugc', // URL .mp4/.webm/.mov o enlace de TikTok del video 7
+          bgClass: 'from-editorial-rosa via-editorial-lavanda to-editorial-arena'
         }
+      ]
+    };
 
-        function renderDynamicMemories() {
-            const gallery = document.getElementById('gallery-container');
-            const dynamicCards = gallery.querySelectorAll('.dynamic-memory');
-            dynamicCards.forEach(card => card.remove());
+    // Aplicar automáticamente los datos de CONFIG a toda la página
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('heroProfileImg').src = CONFIG.heroImage;
+    document.getElementById('aboutEditorialImg').src = CONFIG.aboutImage;
+    document.getElementById('heroTiktokLink').href = CONFIG.tiktokUrl;
+    document.getElementById('heroTiktokHandle').textContent = CONFIG.tiktokHandle;
+    document.getElementById('footerTiktokLink').href = CONFIG.tiktokUrl;
+    document.getElementById('footerTiktokLink').textContent = CONFIG.tiktokHandle;
+    document.getElementById('heroEmailLink').href = `mailto:${CONFIG.email}`;
+    document.getElementById('footerEmailLink').href = `mailto:${CONFIG.email}`;
+    document.getElementById('footerEmailLink').textContent = CONFIG.email;
+    document.getElementById('floatGmailLink').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Colaboración UGC con Miluvibesugc')}`;
+    document.getElementById('floatWhatsappLink').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hola Miluvibesugc, me interesa colaborar contigo.')}`;
 
-            memories.forEach(mem => {
-                const polaroid = document.createElement('div');
-                polaroid.className = 'polaroid dynamic-memory';
-                
-                // Botón de eliminar
-                const deleteBtn = document.createElement('button');
-                deleteBtn.className = 'btn-delete';
-                deleteBtn.innerText = '❌';
-                deleteBtn.title = 'Eliminar este recuerdo';
-                deleteBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    deleteMemory(mem.id);
-                };
+    // Menú hamburguesa móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
 
-                const img = document.createElement('img');
-                img.src = mem.imageUrl;
-                img.alt = "Recuerdo guardado";
-                
-                const p = document.createElement('p');
-                p.innerText = mem.title || "Escribe un título...";
-                p.contentEditable = "true";
-                p.onclick = function(ev) { ev.stopPropagation(); };
-                p.onblur = function() {
-                    updateMemoryTitle(mem.id, p.innerText);
-                };
-                
-                polaroid.appendChild(deleteBtn);
-                polaroid.appendChild(img);
-                polaroid.appendChild(p);
-                gallery.appendChild(polaroid);
-            });
+    function setMenuOpen(isOpen) {
+      mobileMenu.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!mobileMenu.classList.contains('open'));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    // Renderizar los 7 mockups de smartphone desde CONFIG.videos
+    function crearTarjetaVideo(video, index) {
+      return `
+        <button type="button" data-video-index="${index}" class="video-trigger group text-center focus:outline-none">
+          <div class="marco-telefono shadow-telefono bg-gradient-to-b ${video.bgClass} p-3.5 flex flex-col justify-between">
+            <div class="notch-telefono"></div>
+            <img src="${video.poster}" onerror="this.style.display='none'" alt="${video.category}"
+              class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-500" />
+            <span class="relative z-10 mt-6 self-start px-2.5 py-0.5 rounded-full bg-white/85 text-[9px] font-semibold tracking-wider uppercase text-editorial-texto">
+              ${video.category}
+            </span>
+            <div class="relative z-10 my-auto flex flex-col items-center">
+              <div class="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <svg class="w-4 h-4 text-editorial-texto ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <p class="font-serif text-base sm:text-lg text-editorial-texto mt-3 leading-tight px-1">${video.title}</p>
+            </div>
+            <span class="relative z-10 text-[9px] tracking-widest uppercase text-editorial-suave">${CONFIG.tiktokHandle}</span>
+          </div>
+          <p class="mt-3 text-xs font-semibold tracking-[0.18em] uppercase text-editorial-texto group-hover:text-editorial-acentoOscuro transition-colors">
+            ${video.category}
+          </p>
+        </button>
+      `;
+    }
+
+    document.getElementById('videoRowTop').innerHTML = CONFIG.videos.slice(0, 3).map((v, i) => crearTarjetaVideo(v, i)).join('');
+    document.getElementById('videoRowBottom').innerHTML = CONFIG.videos.slice(3, 7).map((v, i) => crearTarjetaVideo(v, i + 3)).join('');
+
+    // Modal reproductor de video (.mp4/.webm/.mov o portada con enlace a TikTok)
+    const videoModal = document.getElementById('videoModal');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMediaContainer = document.getElementById('modalMediaContainer');
+    const modalExternalLink = document.getElementById('modalExternalLink');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function esArchivoVideo(url) {
+      return /\.(mp4|webm|mov)(\?.*)?$/i.test(url || '');
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.video-trigger');
+      if (!trigger) return;
+      const video = CONFIG.videos[Number(trigger.dataset.videoIndex)];
+      if (!video) return;
+
+      modalCategory.textContent = video.category;
+      modalTitle.textContent = video.title;
+      modalExternalLink.href = video.videoUrl || CONFIG.tiktokUrl;
+
+      if (esArchivoVideo(video.videoUrl)) {
+        modalMediaContainer.innerHTML = `
+          <video controls playsinline poster="${video.poster}" class="w-full h-full object-cover">
+            <source src="${video.videoUrl}" />
+            Tu navegador no soporta la reproducción de video.
+          </video>
+        `;
+      } else {
+        modalMediaContainer.innerHTML = `
+          <img src="${video.poster}" alt="${video.title}" class="w-full h-full object-cover" />
+        `;
+      }
+
+      videoModal.classList.add('abierto');
+    });
+
+    function cerrarModal() {
+      videoModal.classList.remove('abierto');
+      modalMediaContainer.innerHTML = '';
+    }
+
+    closeModalBtn.addEventListener('click', cerrarModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) cerrarModal();
+    });
+
+    // Animaciones suaves al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.revelar').forEach((el) => observer.observe(el));
 
-        // --- Funciones de guardado local ---
+    // Formulario de contacto: Correo, WhatsApp y copia de resumen
+    const contactForm = document.getElementById('contactForm');
+    const contactFeedback = document.getElementById('contactFeedback');
+    const feedbackText = document.getElementById('feedbackText');
+    const summaryBox = document.getElementById('summaryBox');
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+    const copiedNotice = document.getElementById('copiedNotice');
 
-        function saveMemory(base64Image) {
-            const newMem = {
-                id: Date.now().toString(),
-                imageUrl: base64Image,
-                title: "Nuevo Recuerdo",
-                timestamp: Date.now()
-            };
-            memories.push(newMem);
-            localStorage.setItem('nanlly_memories', JSON.stringify(memories));
-            renderDynamicMemories();
-            window.showCustomAlert('¡Recuerdo guardado localmente! 💖');
-        }
+    function obtenerDatosFormulario() {
+      if (!contactForm.reportValidity()) return null;
+      const nombre = document.getElementById('nombre').value.trim();
+      const marca = document.getElementById('marca').value.trim() || 'No especificada';
+      const correo = document.getElementById('correo').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
 
-        function deleteMemory(id) {
-            memories = memories.filter(mem => mem.id !== id);
-            localStorage.setItem('nanlly_memories', JSON.stringify(memories));
-            renderDynamicMemories();
-        }
+      const resumen = `Hola Miluvibesugc,\n\nNombre: ${nombre}\nMarca / Empresa: ${marca}\nCorreo: ${correo}\nAsunto: ${asunto}\n\nMensaje:\n${mensaje}`;
+      return { nombre, marca, correo, asunto, mensaje, resumen };
+    }
 
-        function updateMemoryTitle(id, newTitle) {
-            const mem = memories.find(m => m.id === id);
-            if (mem) {
-                mem.title = newTitle;
-                localStorage.setItem('nanlly_memories', JSON.stringify(memories));
-            }
-        }
+    document.getElementById('sendEmailBtn').addEventListener('click', () => {
+      const datos = obtenerDatosFormulario();
+      if (!datos) return;
 
-        function saveAudioUrl(url) {
-            localStorage.setItem('nanlly_audio', url);
-            window.showCustomAlert('¡Canción guardada localmente! 🎵');
-        }
+      summaryBox.textContent = datos.resumen;
+      feedbackText.textContent = `¡Listo! Se preparó tu mensaje para ${CONFIG.email}.`;
+      contactFeedback.classList.remove('hidden');
 
-        // Compresor de imágenes (Fuerte para Google Sites)
-        function compressImage(file, callback) {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = event => {
-                const img = new Image();
-                img.src = event.target.result;
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 500; // Más pequeña para evitar bloqueos
-                    const scaleSize = MAX_WIDTH / img.width;
-                    canvas.width = MAX_WIDTH;
-                    canvas.height = img.height * scaleSize;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    callback(canvas.toDataURL('image/jpeg', 0.5)); // 50% de calidad
-                }
-            }
-        }
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(datos.asunto)}&body=${encodeURIComponent(datos.resumen)}`;
+    });
 
-        // --- Eventos Globales ---
-        window.createNewMemory = function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            compressImage(file, (compressedBase64) => {
-                try {
-                    saveMemory(compressedBase64);
-                } catch (e) {
-                    window.showCustomAlert('La memoria de Google Sites está llena. Intenta borrar otros recuerdos.');
-                }
-            });
-            event.target.value = '';
-        };
+    document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+      const datos = obtenerDatosFormulario();
+      if (!datos) return;
 
-        window.changeAudio = function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const audioPlayer = document.getElementById('main-audio');
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const base64Audio = e.target.result;
-                    audioPlayer.src = base64Audio;
-                    audioPlayer.play();
-                    try {
-                        saveAudioUrl(base64Audio);
-                    } catch (err) {
-                        window.showCustomAlert('El archivo de audio es muy grande para Google Sites. Te recomendamos usar la opción "Poner Enlace MP3".');
-                    }
-                }
-                reader.readAsDataURL(file);
-            }
-        };
+      summaryBox.textContent = datos.resumen;
+      feedbackText.textContent = '¡Listo! Se preparó tu mensaje para enviar por WhatsApp.';
+      contactFeedback.classList.remove('hidden');
 
-        window.changeAudioByUrl = function() {
-            const url = prompt("Pega aquí el enlace (URL) de tu canción en formato mp3 (Recomendado para Google Sites):");
-            if(url) {
-                const audioPlayer = document.getElementById('main-audio');
-                audioPlayer.src = url;
-                audioPlayer.play();
-                saveAudioUrl(url);
-            }
-        };
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(datos.resumen)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
 
-        window.showCustomAlert = function(msg) {
-            document.getElementById('modal-title').innerText = 'Aviso Mágico ✨';
-            document.getElementById('modal-text').innerText = msg;
-            document.getElementById('custom-modal').style.display = 'flex';
-        };
+    copySummaryBtn.addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = summaryBox.textContent;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
 
-        window.initHearts = function() {
-            const container = document.getElementById('hearts-container');
-            const emojis = ['❤️', '💖', '💕', '💗', '💓', '💘'];
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.classList.add('heart');
-                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                heart.style.left = Math.random() * 100 + 'vw';
-                const size = Math.random() * 20 + 15;
-                heart.style.fontSize = size + 'px';
-                const duration = Math.random() * 4 + 3; 
-                heart.style.animationDuration = duration + 's';
-                container.appendChild(heart);
-                setTimeout(() => { heart.remove(); }, duration * 1000);
-            }, 100); 
-        };
-
-        window.updateTimers = function() {
-            const dateNovios = new Date('2019-08-09T00:00:00');
-            const dateBoda = new Date('2021-06-02T00:00:00');
-            const now = new Date();
-            const formatTimeDiff = (start, end) => {
-                let diff = end.getTime() - start.getTime();
-                if (diff < 0) return "¡La fecha es en el futuro!";
-                const totalSeconds = Math.floor(diff / 1000);
-                const totalMinutes = Math.floor(totalSeconds / 60);
-                const totalHours = Math.floor(totalMinutes / 60);
-                const totalDays = Math.floor(totalHours / 24);
-                let years = end.getFullYear() - start.getFullYear();
-                let months = end.getMonth() - start.getMonth();
-                let days = end.getDate() - start.getDate();
-                if (days < 0) {
-                    months--;
-                    let prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
-                    days += prevMonth.getDate();
-                }
-                if (months < 0) { years--; months += 12; }
-                const hours = totalHours % 24;
-                const minutes = totalMinutes % 60;
-                const seconds = totalSeconds % 60;
-                return `${years} años, ${months} meses, ${days} días<br>
-                        <span style="font-size:0.8em; color:#e91e63;">${hours} horas, ${minutes} min, ${seconds} seg</span>`;
-            };
-            document.getElementById('timer-novios').innerHTML = formatTimeDiff(dateNovios, now);
-            document.getElementById('timer-boda').innerHTML = formatTimeDiff(dateBoda, now);
-        };
-
-        window.dodgeButton = function() {
-            const btnNo = document.getElementById('btn-no');
-            const maxX = window.innerWidth > 768 ? 400 : 200; 
-            const maxY = 100; 
-            const randomX = (Math.random() - 0.5) * maxX;
-            const randomY = (Math.random() - 0.5) * maxY;
-            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
-        };
-
-        window.showForgivenessModal = function() {
-            document.getElementById('modal-title').innerText = '¡Sabía que me perdonarías! 😍';
-            document.getElementById('modal-text').innerText = 'Te amo demasiado, mi Nanlly preciosa. Gracias por tu infinito amor y paciencia conmigo. Prometo compensártelo con muchos abrazos, besos y consentirte hoy. ❤️';
-            document.getElementById('custom-modal').style.display = 'flex';
-            for(let i=0; i<30; i++) {
-                setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.classList.add('heart');
-                    heart.innerText = '😍';
-                    heart.style.left = Math.random() * 100 + 'vw';
-                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
-                    heart.style.animationDuration = (Math.random() * 2 + 1) + 's';
-                    document.getElementById('hearts-container').appendChild(heart);
-                }, i * 50);
-            }
-        };
-
-        window.redeemCoupon = function(id, title, message) {
-            const coupon = document.getElementById('coupon-' + id);
-            const btn = coupon.querySelector('.btn-redeem');
-            btn.innerText = '¡Canjeado!';
-            coupon.classList.add('redeemed');
-            window.showCustomAlert(message);
-            document.getElementById('modal-title').innerText = title;
-        };
-
-        window.closeModal = function() {
-            document.getElementById('custom-modal').style.display = 'none';
-        };
-
-        window.previewImage = function(event, inputElement) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const parent = inputElement.parentElement;
-                    const imgElement = parent.querySelector('img');
-                    imgElement.src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        };
-
-        // Iniciar scripts al cargar
-        window.onload = function() {
-            window.initHearts();
-            window.updateTimers();
-            loadSavedData();
-            setInterval(window.updateTimers, 1000);
-        };
-    </script>
+      copiedNotice.classList.remove('hidden');
+      setTimeout(() => copiedNotice.classList.add('hidden'), 3000);
+    });
+  </script>
 </body>
 </html>
